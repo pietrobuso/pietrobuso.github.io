@@ -147,12 +147,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ');
 const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${m[3]}/${m[2]}/${m[1]}`:''};
 
-const enc=o=>{const b=[1,...new TextEncoder().encode(JSON.stringify(o))].map((x,i)=>i?x^KEY[i%KEY.length]:x);let n=0n;for(const x of b)n=n*256n+BigInt(x);let s='';while(n>0n){s=A[Number(n%62n)]+s;n/=62n}return 's'+s};
-const dec=s=>{let n=0n;for(const c of s.slice(1)){const i=A.indexOf(c);if(i<0)throw 0;n=n*62n+BigInt(i)}const b=[];while(n>0n){b.unshift(Number(n%256n));n/=256n}if(b[0]!==1)throw 0;const u=b.map((x,i)=>i?x^KEY[i%KEY.length]:x).slice(1);return JSON.parse(new TextDecoder().decode(new Uint8Array(u)))};
+const toB62=str=>{const b=[1,...new TextEncoder().encode(str)].map((x,i)=>i?x^KEY[i%KEY.length]:x);let n=0n;for(const x of b)n=n*256n+BigInt(x);let s='';while(n>0n){s=A[Number(n%62n)]+s;n/=62n}return s};
+const enc=o=>'t'+toB62(o.g.split(' ')[0]+'\u0001'+o.r);
+const dec=s=>{let n=0n;for(const c of s.slice(1)){const i=A.indexOf(c);if(i<0)throw 0;n=n*62n+BigInt(i)}const b=[];while(n>0n){b.unshift(Number(n%256n));n/=256n}if(b[0]!==1)throw 0;const u=b.map((x,i)=>i?x^KEY[i%KEY.length]:x).slice(1);const t=new TextDecoder().decode(new Uint8Array(u));if(s[0]==='s')return JSON.parse(t);const [g,r]=t.split('\u0001');if(!r)throw 0;return{g,r}};
 
 let st={};
 let confirmAgain=false;
-const load=()=>{try{st=JSON.parse(localStorage.getItem(SK))||{}}catch(e){st={}}};
+const load=()=>{try{st=JSON.parse(localStorage.getItem(SK))||{}}catch(e){st={}}
+  for(const p of st.draw||[]){if(p.tok&&p.tok[0]==='s'){try{p.tok=enc(dec(p.tok))}catch(e){}}}save()};
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
 
 const parseP=t=>t.split('\n').map(l=>l.replace(/^\s*\d+\s*[.)-]\s+/,'').trim()).filter(Boolean).map(l=>{
@@ -208,7 +210,7 @@ const showReveal=h=>{
   }
 };
 
-const route=()=>{const h=location.hash.slice(1);if(/^s[0-9A-Za-z]{4,}$/.test(h))showReveal(h);else showSetup()};
+const route=()=>{const h=location.hash.slice(1);if(/^[st][0-9A-Za-z]{4,}$/.test(h))showReveal(h);else showSetup()};
 
 $('tag').addEventListener('click',()=>$('tag').classList.add('open'));
 
