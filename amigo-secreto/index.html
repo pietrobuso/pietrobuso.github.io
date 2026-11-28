@@ -130,6 +130,23 @@ ul.list{list-style:none;margin:0;padding:0}
 {
 const BASE=location.origin+location.pathname;
 const SK='amigo-secreto-familia-v1';
+const INTRO=`Oi, pessoal! Tudo bem?
+
+Em seguida, mandaremos um link com o nome de quem vocês tiraram no nosso 
+INIMIGO SECRETO! 
+
+Não existe valor definido para o presente, porque a graça está justamente em dar algo diferente, inusitado e engraçado! Pode ser de R$ 5 ou R$ 20... não importa! Vale presente usado, improvisado, feito em casa ou qualquer coisa que renda boas risadas! Afinal, trocar presentes não é o objetivo, e sim dar boas risadas!
+
+📅 Data: 24 de dezembro
+⏰ Horário: 21 horas
+📍 Local: Salão de festas da casa da Fê e do Lê.
+
+E não tenham vergonha!!! Todo mundo se conhece há 30 anos ou mais! Kkkkk
+
+Um grande beijo e vamos comemorar juntos o Natal, com muita alegria e boas risadas! ❤️
+
+Ps: dúvidas: mandem mensagem para o Pietro`;
+
 const KEY=[110,97,116,97,108,50,54];
 const A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 const $=id=>document.getElementById(id);
@@ -167,7 +184,7 @@ const renderDone=()=>{
   const sent=d.filter(p=>p.sent).length;
   $('prog').textContent=`${sent} de ${d.length} enviados`;
   $('list').innerHTML=d.map((p,i)=>{
-    const text=`Oi, ${p.name}! 🎁 Saiu o sorteio do nosso amigo secreto. Abra o seu link (ele é só seu, não repasse): ${linkFor(p)}`;
+    const text=INTRO+`\n\n🎁 ${p.name}, este é o seu link (é só seu, não repasse!):\n${linkFor(p)}`;
     const href='https://wa.me/'+(p.ph||'')+'?text='+encodeURIComponent(text);
     return `<li class="${p.sent?'sent':''}"><span class="nm">${esc(p.name)}${p.ph?`<small>+${esc(p.ph)}</small>`:''}</span>
     <a class="btn wa" href="${esc(href)}" target="_blank" rel="noopener" data-i="${i}">WhatsApp</a>
