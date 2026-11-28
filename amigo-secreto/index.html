@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo Secreto da Família</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm family Christmas, simple enough for the grandparents
+IDEA: a paper gift tag tied to a present
+PICTURE: the form itself; on reveal, a big tag that opens to show the name
+COLOUR and TYPE: pine green fields, ribbon red accent, gold string; DM Serif Display + Figtree
+LAYOUT: one calm column up to 680px under a pine band */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f1,#0c1d16);--card:light-dark(#fff,#13291f);--ink:light-dark(#13231b,#edf3ef);--mut:light-dark(#566a5f,#9db3a7);--line:light-dark(#d9e1db,#25443a);--pine:#0f4a35;--pine2:#0a3627;--red:#c8202f;--gold:#e5b23f;--field:light-dark(#fbfcfa,#0f241b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{background:linear-gradient(160deg,var(--pine),var(--pine2));color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(70px,9vw,96px);position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--bg);clip-path:polygon(0 100%,0 60%,4% 20%,8% 60%,12% 20%,16% 60%,20% 20%,24% 60%,28% 20%,32% 60%,36% 20%,40% 60%,44% 20%,48% 60%,52% 20%,56% 60%,60% 20%,64% 60%,68% 20%,72% 60%,76% 20%,80% 60%,84% 20%,88% 60%,92% 20%,96% 60%,100% 20%,100% 100%)}
+.wrap{max-width:680px;margin:0 auto}
+.band h1{font-size:clamp(34px,6vw,50px)}
+.band p{margin:12px 0 0;color:#d6e8de;max-width:52ch}
+.ribbon{position:absolute;right:max(5vw,16px);top:24px;width:clamp(70px,14vw,120px);opacity:.95}
+main{padding:0 max(5vw,16px) 64px;margin-top:-56px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 10px 30px -18px rgba(0,0,0,.35);margin-bottom:20px}
+label{display:block;font-weight:700;margin:0 0 6px}
+.hint{color:var(--mut);font-size:14px;margin:6px 0 0}
+.f{margin-bottom:20px}
+textarea,input{width:100%;font:16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{resize:vertical}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+details{border-top:1px solid var(--line);padding-top:14px;margin-bottom:20px}
+summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 16px Figtree,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.big{width:100%;background:var(--red);color:#fff;font-size:18px;min-height:56px}
+.big:hover{filter:brightness(1.08)}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.err{color:var(--red);font-weight:600;margin:12px 0 0}
+.err:empty{display:none}
+.done h2{font-size:clamp(28px,4.5vw,36px)}
+.warn{background:light-dark(#fff6df,#2b2410);border:1px solid light-dark(#efd38a,#5b4a1d);border-radius:12px;padding:12px 14px;margin:14px 0 18px;font-size:15px}
+.prog{color:var(--mut);font-size:14px;margin:0 0 8px}
+ul.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.list .nm{flex:1 1 160px;font-weight:600;overflow-wrap:anywhere}
+.list .nm small{display:block;font-weight:400;color:var(--mut)}
+.list li.sent .nm{color:var(--mut)}
+.list li.sent .nm::after{content:" ✓ enviado";color:var(--pine);font-weight:700;font-size:14px}
+:root[data-theme=dark] .list li.sent .nm::after{color:#6fcf9a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .list li.sent .nm::after{color:#6fcf9a}}
+.wa{background:#1f8f4e;color:#fff;min-height:44px;padding:0 18px}
+.cp{min-height:44px;padding:0 16px}
+.manual{width:100%;font-size:13px;display:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+/* reveal */
+#reveal{min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#17694b,var(--pine2));color:#fff;padding:clamp(28px,6vw,64px) max(5vw,16px);text-align:center;display:flex;flex-direction:column;align-items:center}
+#reveal[hidden],#setup[hidden]{display:none}
+.hi{font-size:20px;margin:0 0 6px;color:#d6e8de}
+#reveal h1{font-size:clamp(32px,7vw,48px);margin-bottom:26px}
+.tagwrap{position:relative;width:min(100%,420px);padding-top:70px}
+.tagwrap svg{position:absolute;top:0;left:50%;transform:translateX(-50%);width:160px;height:90px;overflow:visible}
+.tag{position:relative;width:100%;min-height:230px;border:0;cursor:pointer;background:#fffdf8;color:#13231b;font:inherit;padding:56px 24px 30px;clip-path:polygon(50% 0,100% 16%,100% 100%,0 100%,0 16%);border-radius:0 0 18px 18px;box-shadow:0 20px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tag::before{content:"";position:absolute;top:22px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--pine2);box-shadow:inset 0 0 0 4px var(--gold)}
+.front{font-weight:700;font-size:20px;color:var(--red);transition:opacity .35s,transform .35s}
+.front small{display:block;font-weight:400;font-size:15px;color:#566a5f;margin-top:6px}
+.name{position:absolute;inset:56px 20px 30px;display:flex;align-items:center;justify-content:center;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(34px,9vw,52px);line-height:1.05;color:var(--red);opacity:0;transform:scale(.85);transition:opacity .45s .1s,transform .45s .1s;overflow-wrap:anywhere}
+.tag.open .front{opacity:0;transform:scale(1.1)}
+.tag.open .name{opacity:1;transform:none}
+.info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:26px 0 0;padding:0}
+.info div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 18px}
+.info dt{font-size:13px;color:#bcd6c8}.info dd{margin:0;font-weight:700;font-size:18px;white-space:nowrap}
+.msg{max-width:46ch;margin:22px auto 0;font-size:17px;color:#e8f2ec}
+.note{margin-top:26px;font-size:15px;color:#bcd6c8;max-width:40ch}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.ribbon{display:none}.list li .btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.front,.name{transition:none}}
+</style></head><body>
+
+<div id="setup">
+<header class="band"><div class="wrap">
+<svg class="ribbon" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="44" width="92" height="66" rx="8" fill="#c8202f"/><rect x="8" y="34" width="104" height="22" rx="6" fill="#e0303f"/><rect x="52" y="34" width="16" height="76" fill="#e5b23f"/><path d="M60 34C44 10 22 16 30 30s30 4 30 4Zm0 0c16-24 38-18 30-4s-30 4-30 4Z" fill="none" stroke="#e5b23f" stroke-width="7" stroke-linejoin="round"/></svg>
+<h1>Amigo secreto da família</h1>
+<p>Coloque os nomes, sorteie e mande para cada pessoa um link que mostra só o amigo secreto dela.</p>
+</div></header>
+
+<main><div class="wrap">
+<form class="card" id="form" autocomplete="off">
+<div class="f"><label for="names">Participantes</label>
+<textarea id="names" rows="7" placeholder="Vó Lourdes, 11 98888-7777&#10;Tio Carlos, 11 97777-6666&#10;Ana&#10;João"></textarea>
+<p class="hint">Um nome por linha. O WhatsApp depois do nome é opcional: com ele o botão já abre a conversa certa.</p></div>
+<div class="f"><label for="rules">Quem não pode tirar quem <span style="font-weight:400;color:var(--mut)">(opcional)</span></label>
+<textarea id="rules" rows="3" placeholder="Ana, João&#10;Tio Carlos, Tia Bete"></textarea>
+<p class="hint">Cada linha é um grupo que não se tira entre si, como casais. Escreva os nomes iguais aos de cima.</p></div>
+<div class="row f">
+<div><label for="value">Valor do presente</label><input id="value" placeholder="R$ 100"></div>
+<div><label for="date">Data da troca</label><input id="date" type="date"></div>
+</div>
+<div class="f"><label for="msg">Recado para todos <span style="font-weight:400;color:var(--mut)">(opcional)</span></label>
+<input id="msg" placeholder="Troca na casa da vó, dia 24 à noite"></div>
+<details id="adv"><summary>Endereço da página (avançado)</summary>
+<div style="margin-top:10px"><input id="base" placeholder="https://claude.ai/artifact/…"><p class="hint">É o link desta página, já preenchido. Só mude se for usar outro endereço.</p></div>
+</details>
+<button class="btn big" type="submit">Sortear</button>
+<p class="err" id="err" role="alert"></p>
+</form>
+
+<section class="card done" id="done" hidden>
+<h2>Pronto! Agora mande cada link no privado</h2>
+<div class="warn"><strong>Não abra os links.</strong> Quem abre vê o resultado. Mande cada um só para a pessoa do nome, nunca no grupo.</div>
+<p class="prog" id="prog"></p>
+<ul class="list" id="list"></ul>
+<div class="actions"><button class="btn ghost" id="again" type="button">Sortear de novo</button></div>
+<p class="hint" id="againHint"></p>
+</section>
+</div></main>
+</div>
+
+<section id="reveal" hidden>
+<p class="hi">Oi, <span id="rvGiver"></span>!</p>
+<h1>Seu amigo secreto é…</h1>
+<div class="tagwrap">
+<svg viewBox="0 0 160 90" aria-hidden="true"><path d="M80 88C70 50 30 40 10 4M80 88C90 50 130 40 150 4" fill="none" stroke="#e5b23f" stroke-width="3" stroke-linecap="round"/></svg>
+<button class="tag" id="tag" type="button" aria-live="polite"><span class="front">Toque para abrir<small>Confira se ninguém está olhando</small></span><span class="name" id="rvName"></span></button>
+</div>
+<dl class="info" id="rvInfo"></dl>
+<p class="msg" id="rvMsg" hidden></p>
+<p class="note">Guarde segredo! Se esquecer, é só abrir este link de novo.</p>
+</section>
+
+<script>
+{
+const BASE=location.origin+location.pathname;
+const SK='amigo-secreto-familia-v1';
+const KEY=[110,97,116,97,108,50,54];
+const A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ');
+const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${m[3]}/${m[2]}/${m[1]}`:''};
+
+const enc=o=>{const b=[1,...new TextEncoder().encode(JSON.stringify(o))].map((x,i)=>i?x^KEY[i%KEY.length]:x);let n=0n;for(const x of b)n=n*256n+BigInt(x);let s='';while(n>0n){s=A[Number(n%62n)]+s;n/=62n}return 's'+s};
+const dec=s=>{let n=0n;for(const c of s.slice(1)){const i=A.indexOf(c);if(i<0)throw 0;n=n*62n+BigInt(i)}const b=[];while(n>0n){b.unshift(Number(n%256n));n/=256n}if(b[0]!==1)throw 0;const u=b.map((x,i)=>i?x^KEY[i%KEY.length]:x).slice(1);return JSON.parse(new TextDecoder().decode(new Uint8Array(u)))};
+
+let st={};
+let confirmAgain=false;
+const load=()=>{try{st=JSON.parse(localStorage.getItem(SK))||{}}catch(e){st={}}};
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
+
+const parseP=t=>t.split('\n').map(l=>l.replace(/^\s*\d+\s*[.)-]\s+/,'').trim()).filter(Boolean).map(l=>{
+  const m=l.match(/^(.*?)[\s,;:–-]*(\+?\d[\d\s().-]{7,})$/);let name=l,ph='';
+  if(m&&m[1].trim()){name=m[1].trim();ph=m[2].replace(/\D/g,'');if(ph.length<=11)ph='55'+ph.replace(/^0/,'')}
+  return{name,ph}});
+
+const pairKey=(a,b)=>norm(a)+'|'+norm(b);
+
+const draw=(ps,bad)=>{const n=ps.length;
+  for(let t=0;t<5000;t++){const idx=[...Array(n).keys()];
+    for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+    if(idx.every((r,g)=>r!==g&&!bad.has(pairKey(ps[g].name,ps[r].name))))return idx}
+  return null};
+
+const baseUrl=()=>($('base').value.trim()||'').split('#')[0];
+
+const linkFor=p=>baseUrl()+'#'+p.tok;
+
+const renderDone=()=>{
+  const d=st.draw||[];$('done').hidden=!d.length;if(!d.length)return;
+  const sent=d.filter(p=>p.sent).length;
+  $('prog').textContent=`${sent} de ${d.length} enviados`;
+  $('list').innerHTML=d.map((p,i)=>{
+    const text=`Oi, ${p.name}! 🎁 Saiu o sorteio do nosso amigo secreto. Abra o seu link (ele é só seu, não repasse): ${linkFor(p)}`;
+    const href='https://wa.me/'+(p.ph||'')+'?text='+encodeURIComponent(text);
+    return `<li class="${p.sent?'sent':''}"><span class="nm">${esc(p.name)}${p.ph?`<small>+${esc(p.ph)}</small>`:''}</span>
+    <a class="btn wa" href="${esc(href)}" target="_blank" rel="noopener" data-i="${i}">WhatsApp</a>
+    <button class="btn ghost cp" type="button" data-i="${i}">Copiar link</button>
+    <input class="manual" readonly id="man${i}" value="${esc(linkFor(p))}" aria-label="Link de ${esc(p.name)}"></li>`}).join('');
+};
+
+const markSent=i=>{if(st.draw[i]){st.draw[i].sent=true;save();renderDone()}};
+
+const showSetup=()=>{
+  $('reveal').hidden=true;$('setup').hidden=false;
+  $('names').value=st.names||'';$('rules').value=st.rules||'';$('value').value=st.value||'';$('date').value=st.date||'';$('msg').value=st.msg||'';
+  const b=st.base||(BASE.startsWith('__')?'':BASE);$('base').value=b;if(!b)$('adv').open=true;
+  renderDone();
+};
+
+const showReveal=h=>{
+  $('setup').hidden=true;$('reveal').hidden=false;$('tag').classList.remove('open');
+  try{const o=dec(h);
+    $('rvGiver').textContent=o.g||'';$('rvName').textContent=o.r||'';
+    const items=[];if(o.v)items.push(['Valor',o.v]);if(o.d)items.push(['Data',fmtDate(o.d)||o.d]);
+    $('rvInfo').innerHTML=items.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    $('rvMsg').hidden=!o.m;$('rvMsg').textContent=o.m||'';
+  }catch(e){
+    $('rvGiver').textContent='tudo bem';document.querySelector('#reveal h1').textContent='Esse link não funcionou';
+    $('tag').hidden=true;document.querySelector('.tagwrap svg').style.display='none';
+    document.querySelector('#reveal .note').textContent='Peça para quem organizou o sorteio mandar o link de novo, completo.';
+  }
+};
+
+const route=()=>{const h=location.hash.slice(1);if(/^s[0-9A-Za-z]{4,}$/.test(h))showReveal(h);else showSetup()};
+
+$('tag').addEventListener('click',()=>$('tag').classList.add('open'));
+
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();const err=$('err');err.textContent='';
+  st.names=$('names').value;st.rules=$('rules').value;st.value=$('value').value.trim();st.date=$('date').value;st.msg=$('msg').value.trim();st.base=baseUrl();
+  const ps=parseP(st.names);
+  if(ps.length<3){err.textContent='Coloque pelo menos 3 participantes, um por linha.';save();return}
+  const seen=new Set();for(const p of ps){const k=norm(p.name);if(seen.has(k)){err.textContent=`O nome "${p.name}" aparece duas vezes. Diferencie (ex.: "Ana Paula" e "Ana Clara").`;save();return}seen.add(k)}
+  const bad=new Set();
+  for(const line of st.rules.split('\n')){const g=line.split(/[,;+&\/]|\s+e\s+/i).map(s=>s.trim()).filter(Boolean);if(g.length<2)continue;
+    const miss=g.find(n=>!seen.has(norm(n)));if(miss){err.textContent=`"${miss}" está nas restrições mas não na lista de participantes.`;save();return}
+    for(const a of g)for(const b of g)if(a!==b)bad.add(pairKey(a,b))}
+  if(!/^https?:\/\//.test(st.base)){err.textContent='Falta o endereço da página (em "avançado"). Cole o link desta página.';$('adv').open=true;save();return}
+  if(st.draw&&st.draw.length&&!confirmAgain){confirmAgain=true;$('again').textContent='Confirmar novo sorteio';err.textContent='Já existe um sorteio feito. Um novo anula os links já enviados. Toque em Sortear de novo para confirmar.';save();return}
+  const idx=draw(ps,bad);
+  if(!idx){err.textContent='Com essas restrições não dá para sortear. Tire alguma restrição e tente de novo.';save();return}
+  st.draw=ps.map((p,g)=>({name:p.name,ph:p.ph,sent:false,tok:enc({g:p.name,r:ps[idx[g]].name,v:st.value,d:st.date,m:st.msg})}));
+  confirmAgain=false;$('again').textContent='Sortear de novo';save();renderDone();$('againHint').textContent='';
+  $('done').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+
+$('again').addEventListener('click',()=>{
+  if(!confirmAgain){confirmAgain=true;$('againHint').textContent='Atenção: o sorteio novo anula os links já enviados. Toque de novo para confirmar.';$('again').textContent='Confirmar novo sorteio';return}
+  $('again').textContent='Sortear de novo';$('form').requestSubmit();
+});
+
+$('list').addEventListener('click',e=>{
+  const a=e.target.closest('.wa');if(a){markSent(+a.dataset.i);return}
+  const c=e.target.closest('.cp');if(!c)return;const i=+c.dataset.i;const url=linkFor(st.draw[i]);
+  const done=()=>{markSent(i);const b=document.querySelector(`.cp[data-i="${i}"]`);if(b)b.textContent='Copiado!'};
+  try{navigator.clipboard.writeText(url).then(done,()=>{const m=$('man'+i);m.style.display='block';m.select()})}
+  catch(x){const m=$('man'+i);m.style.display='block';m.select()}
+});
+
+['names','rules','value','date','msg','base'].forEach(id=>$(id).addEventListener('change',()=>{st[id]=id==='base'?baseUrl():$(id).value;save()}));
+
+load();route();addEventListener('hashchange',route);
+}
+</script>
+</body></html>
